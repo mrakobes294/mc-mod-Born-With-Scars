@@ -1,0 +1,10 @@
+{
+  "_fv": 57,
+  "_type": "command",
+  "definition": {
+    "commandName": "bws",
+    "type": "STANDARD",
+    "permissionLevel": "2",
+    "argsxml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"args_start\" deletable=\"false\" x=\"292\" y=\"68\"><next><block type=\"literal\"><field name=\"name\">reset</field><statement name=\"args\"><block type=\"call_procedure\"><field name=\"procedure\">BWSResetProcedure</field></block></statement><next><block type=\"literal\"><field name=\"name\">choose</field><statement name=\"args\"><block type=\"call_procedure\"><field name=\"procedure\">BWSChooseProcedure</field></block></statement><next><block type=\"literal\"><field name=\"name\">points</field><statement name=\"args\"><block type=\"number_min_max\"><field name=\"name\">desired_starting_perk_points</field><field name=\"min\">0</field><field name=\"max\">10000</field><statement name=\"args\"><block type=\"call_procedure\"><field name=\"procedure\">BWSPointsProcedure</field></block></statement></block></statement></block></next></block></next></block></next></block></xml>"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "_fv": 57,
+  "_type": "procedure",
+  "definition": {
+    "procedurexml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"event_trigger\" deletable=\"false\" x=\"40\" y=\"40\"><field name=\"trigger\">entity_pre_hurt</field><next><block type=\"controls_if\"><value name=\"IF0\"><block type=\"logic_binary_ops\"><field name=\"OP\">AND</field><value name=\"A\"><block type=\"logic_entity_compare\"><field name=\"entity\">EntityPlayer</field><value name=\"compareTo\"><block type=\"source_entity_from_deps\"></block></value></block></value><value name=\"B\"><block type=\"variables_get_logic\"><mutation  is_player_var=\"true\" has_entity=\"true\"></mutation><field name=\"VAR\">global:perk_all_damage_dealt_down</field><value name=\"entity\"><block type=\"source_entity_from_deps\"></block></value></block></value></block></value><statement name=\"DO0\"><block type=\"java_code\"><field name=\"CODE\">if (event instanceof net.minecraftforge.event.entity.living.LivingHurtEvent hurtEvent &amp;&amp; net.mcreator.bornwithscars.BWSConfig.isEnabled(\"all_damage_dealt_down\")) {&amp;#10;    double val = net.mcreator.bornwithscars.BWSConfig.getValue(\"all_damage_dealt_down\");&amp;#10;    hurtEvent.setAmount((float) (hurtEvent.getAmount() * Math.max(0.0, 1.0 - val)));&amp;#10;}&amp;#10;</field></block></statement></block></next></block></xml>"
+  }
+}

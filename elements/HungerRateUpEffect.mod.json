@@ -1,0 +1,7 @@
+{
+  "_fv": 57,
+  "_type": "procedure",
+  "definition": {
+    "procedurexml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"event_trigger\" deletable=\"false\" x=\"40\" y=\"40\"><field name=\"trigger\">player_ticks</field><next><block type=\"controls_if\"><value name=\"IF0\"><block type=\"variables_get_logic\"><mutation xmlns=\"http://www.w3.org/1999/xhtml\" is_player_var=\"true\" has_entity=\"true\"></mutation><field name=\"VAR\">global:perk_hunger_rate_up</field><value name=\"entity\"><block type=\"entity_from_deps\"></block></value></block></value><statement name=\"DO0\"><block type=\"java_code\"><field name=\"CODE\">if (!entity.level().isClientSide() &amp;&amp; entity.tickCount % 40 == 0 &amp;&amp; net.mcreator.bornwithscars.BWSConfig.isEnabled(\"hunger_rate_up\")) {&amp;#10;    if (entity instanceof net.minecraft.world.entity.player.Player player) {&amp;#10;        float current = player.getFoodData().getExhaustionLevel();&amp;#10;        float last = player.getPersistentData().getFloat(\"bws_last_exhaustion\");&amp;#10;&amp;#10;        if (current &gt; last + 0.01f || (current &lt; last &amp;&amp; current &gt; 0.01f)) {&amp;#10;            player.causeFoodExhaustion((float) net.mcreator.bornwithscars.BWSConfig.getValue(\"hunger_rate_up\"));&amp;#10;            current = player.getFoodData().getExhaustionLevel();&amp;#10;        }&amp;#10;        player.getPersistentData().putFloat(\"bws_last_exhaustion\", current);&amp;#10;    }&amp;#10;}&amp;#10;</field></block></statement></block></next></block></xml>"
+  }
+}

@@ -15,7 +15,7 @@ A Minecraft 1.20.1 (Forge) mod inspired by *Project Zomboid*. Customize your cha
 
 ## 📋 Default Traits List
 
-> **Note:** All values below reflect the default configuration. Positive cost values (`cost > 0`) spend trait points, while negative cost values (`cost < 0`) Sections
+> **Note:** All values below reflect the default configuration. Positive cost values (`cost > 0`) spend trait points, while negative cost values (`cost < 0`) grant trait points. Sections
 Each trait is configured under its own `[Traits.<trait_id>]` sub-table using its Config ID from the tables above:
 
 ```toml

@@ -39,4 +39,3 @@ Each trait is configured under its own `[Traits.<trait_id>]` sub-table using its
   * **`0`**: Makes the trait completely free.
 * **`value`** (and `value2`, `value3` for `horseman`): Adjusts the numerical strength of the trait. Check the inline comment above `value` in the `.toml` file to see whether it acts as a percentage multiplier (`0.20` = `20%`) or a flat number (`4.0` = `4 HP` / `2 hearts`).
 * **`exclusions`**: A list of trait Config IDs (`["id_1", "id_2"]`) that cannot be equipped alongside this trait. Leave empty (`[]`) to allow any combination.
-

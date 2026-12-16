@@ -6,11 +6,16 @@
 
 A Minecraft 1.20.1 (Forge) mod inspired by *Project Zomboid*. Customize your character before starting your journey by balancing positive and negative traits.
 
+> [!NOTE]
+> **Looking for documentation for a specific mod version?**  
+> This main `README` always reflects the **latest version** (`v1.0.0`).  
+> If you are playing on an older release or building a modpack around a specific version, check the **[Releases](../../releases)** page — each release tag preserves the exact trait list, documentation and configuration guide for that version.
+
 ---
 
 ## 📋 Default Traits List
 
-> **Note:** All values below reflect the default configuration. Positive cost values (`cost > 0`) spend trait points, while negative cost values (`cost ]` Sections
+> **Note:** All values below reflect the default configuration. Positive cost values (`cost > 0`) spend trait points, while negative cost values (`cost < 0`) Sections
 Each trait is configured under its own `[Traits.<trait_id>]` sub-table using its Config ID from the tables above:
 
 ```toml

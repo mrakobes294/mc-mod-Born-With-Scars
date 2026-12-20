@@ -39,3 +39,14 @@ Each trait is configured under its own `[Traits.<trait_id>]` sub-table using its
   * **`0`**: Makes the trait completely free.
 * **`value`** (and `value2`, `value3` for `horseman`): Adjusts the numerical strength of the trait. Check the inline comment above `value` in the `.toml` file to see whether it acts as a percentage multiplier (`0.20` = `20%`) or a flat number (`4.0` = `4 HP` / `2 hearts`).
 * **`exclusions`**: A list of trait Config IDs (`["id_1", "id_2"]`) that cannot be equipped alongside this trait. Leave empty (`[]`) to allow any combination.
+
+## 🛠️ Developer & Contributor Notes
+
+This project is built with **MCreator 2023.4 (Minecraft 1.20.1 / Forge 47.2.0)** combined with custom Java classes. If you plan to modify the codebase or build an addon, keep these project-specific design choices in mind:
+
+* **Custom Localization Pipeline (`lang_backup/`):** Do **not** edit translations inside MCreator's built-in Localization tab or directly in `src/main/resources/assets/bornwithscars/lang/` — MCreator overwrites those files on code regeneration. Instead, edit `lang_backup/en_us.json` and `lang_backup/ru_ru.json` in the project root. A custom `processResources` hook at the bottom of `build.gradle` automatically copies them into the compiled `.jar`.
+* **Hybrid Trait Execution (Procedures + Event Handlers):**
+  * Attribute-based traits (health, speed, attack speed, reach, knockback) and lifecycle triggers (join, reset, death) are handled through MCreator procedures (`ApplyPassivePerks`, `OpenPerksMenu`, etc.).
+  * Complex event-driven mechanics are separated into standalone `@Mod.EventBusSubscriber` Java classes (`CombatAndXpHandler`, `MovementAndUtilityHandler`, etc.) that read player capability flags (`BornWithScarsModVariables`) and query `BWSConfig` directly.
+* **Locked GUI Class (`PerksGUIScreen.java`):** The selection screen (`PerksGUIScreen`) is completely custom-written and locked against MCreator regeneration. Any UI layout, tooltip wrapping, or rendering changes must be made directly in Java.
+* **Server-Synced Config (`BWSConfig.java`):** Registered as `ModConfig.Type.SERVER` (`bornwithscars-server.toml`) on `FMLConstructModEvent`. All trait costs, multipliers, and mutual exclusion lists are read dynamically at runtime, so server changes automatically propagate to clients without custom sync packets.

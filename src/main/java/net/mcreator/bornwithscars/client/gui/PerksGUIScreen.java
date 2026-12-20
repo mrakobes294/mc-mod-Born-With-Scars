@@ -93,7 +93,11 @@ public class PerksGUIScreen extends AbstractContainerScreen<PerksGUIMenu> {
         super.render(g, mouseX, mouseY, partialTicks);
 
         TraitDef hovered = h1 != null ? h1 : (h2 != null ? h2 : h3);
-        if (hovered != null) g.renderTooltip(this.font, Component.translatable("gui.bornwithscars.trait." + hovered.key() + ".desc"), mouseX, mouseY);
+		if (hovered != null) {
+		    Component desc = Component.translatable("gui.bornwithscars.trait." + hovered.key() + ".desc");
+		    int maxWidth = Math.max(120, Math.min(220, this.width / 3));
+		    g.renderTooltip(this.font, this.font.split(desc, maxWidth), mouseX, mouseY);
+		}
     }
 
     private TraitDef drawList(GuiGraphics g, List<TraitDef> list, int x, int y, int w, int h, double scroll, int mx, int my, boolean isCenter) {

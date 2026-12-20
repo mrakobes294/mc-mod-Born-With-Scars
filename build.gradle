@@ -54,4 +54,13 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 apply from: 'mcreator.gradle'
+tasks.named('processResources') {
+    doLast {
+        copy {
+            from 'lang_backup'
+            into "${buildDir}/resources/main/assets/bornwithscars/lang"
+        }
+    }
+}
+
 

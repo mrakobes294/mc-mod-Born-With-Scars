@@ -146,48 +146,6 @@
       }
     },
     {
-      "name": "BWSResetProcedure",
-      "type": "procedure",
-      "sortid": 45,
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "bws_reset_procedure",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/bornwithscars/procedures/BWSResetProcedureProcedure.java"
-        ],
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          }
-        ]
-      }
-    },
-    {
-      "name": "BWSPointsProcedure",
-      "type": "procedure",
-      "sortid": 48,
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "bws_points_procedure",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/bornwithscars/procedures/BWSPointsProcedureProcedure.java"
-        ],
-        "dependencies": [
-          {
-            "name": "arguments",
-            "type": "cmdcontext"
-          },
-          {
-            "name": "entity",
-            "type": "entity"
-          }
-        ]
-      }
-    },
-    {
       "name": "OpenPerksMenu",
       "type": "procedure",
       "sortid": 49,
@@ -238,54 +196,6 @@
             "name": "entity",
             "type": "entity"
           }
-        ]
-      }
-    },
-    {
-      "name": "BWSChooseProcedure",
-      "type": "procedure",
-      "sortid": 52,
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "bws_choose_procedure",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/bornwithscars/procedures/BWSChooseProcedureProcedure.java"
-        ],
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          },
-          {
-            "name": "x",
-            "type": "number"
-          },
-          {
-            "name": "y",
-            "type": "number"
-          },
-          {
-            "name": "z",
-            "type": "number"
-          },
-          {
-            "name": "world",
-            "type": "world"
-          }
-        ]
-      }
-    },
-    {
-      "name": "CommandBWS",
-      "type": "command",
-      "sortid": 55,
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "command_bws",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mcreator/bornwithscars/command/CommandBWSCommand.java"
         ]
       }
     },
@@ -491,6 +401,108 @@
       "metadata": {
         "files": [
           "src/main/java/net/mcreator/bornwithscars/DeafClientHandler.java"
+        ]
+      }
+    },
+    {
+      "name": "TraitHelper",
+      "type": "code",
+      "sortid": 69,
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "trait_helper",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/bornwithscars/TraitHelper.java"
+        ]
+      }
+    },
+    {
+      "name": "BWSChoose",
+      "type": "procedure",
+      "sortid": 70,
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "bws_choose",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/bornwithscars/procedures/BWSChooseProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BWSPoints",
+      "type": "procedure",
+      "sortid": 71,
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "bws_points",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/bornwithscars/procedures/BWSPointsProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "arguments",
+            "type": "cmdcontext"
+          },
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BWSReset",
+      "type": "procedure",
+      "sortid": 72,
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "bws_reset",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/bornwithscars/procedures/BWSResetProcedure.java"
+        ],
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BWS",
+      "type": "command",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "bws",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mcreator/bornwithscars/command/BWSCommand.java"
         ]
       }
     }
@@ -759,6 +771,7 @@
   "language_map": {
     "ru_ru": {
       "gui.bornwithscars.trait.swim_speed_down": "Гребущий по-собачьи",
+      "command.bornwithscars.add": "",
       "gui.bornwithscars.trait.all_damage_dealt_down.desc": "Вы не хотите и не умеете причинять полноценный урон чем угодно.",
       "gui.bornwithscars.trait.fall_damage_resistance_up.desc": "Ваши пятки как подушечки у кота, снижающие ущерб от падения.",
       "gui.bornwithscars.play": "Играть",
@@ -803,6 +816,7 @@
       "gui.bornwithscars.trait.max_health_down.desc": "Ваше сердце плохо справляется со своими задачами и не может дать достаточную прочность телу.",
       "gui.bornwithscars.trait.fall_damage_resistance_up": "Кошачьи лапки",
       "gui.bornwithscars.trait.pickup_radius_down.desc": "Вы не хотите забивать карманы каждым найденным хламом, поэтому вы искусно избираете свой лут.",
+      "command.bornwithscars.already_has": "",
       "gui.bornwithscars.trait.max_health_up": "Крепкое сердце",
       "gui.bornwithscars.trait.swim_speed_down.desc": "Вы никогда не умели плавать, и в воде медленно барахтаетесь как собака.",
       "gui.bornwithscars.trait.fire_damage_resistance_down.desc": "Вы так сильно боитесь огня, что получаете урон от него, уcиленный от собственного страха.",
@@ -818,10 +832,12 @@
       "gui.bornwithscars.trait.all_damage_resistance_up": "Стойкость носорога",
       "gui.bornwithscars.trait.pickup_radius_up": "Барахольщик-собиратель",
       "gui.bornwithscars.positive": "Позитивные",
+      "command.bornwithscars.remove": "",
       "gui.bornwithscars.trait.all_damage_dealt_down": "Пацифист",
       "gui.bornwithscars.trait.all_damage_resistance_up.desc": "Вы до последнего сопротивляетесь любому урону.",
       "gui.bornwithscars.trait.knockback_resistance_down": "Подкошенная стойка",
       "gui.bornwithscars.trait.sneak_speed_up": "Расхититель гробниц",
+      "command.bornwithscars.already_has_all": "",
       "gui.bornwithscars.trait.fire_damage_resistance_up": "Закалённый огнём",
       "gui.bornwithscars.trait.deaf.desc": "Вы с детства ничего не слышали... даже собственного имени.",
       "gui.bornwithscars.trait.fall_damage_resistance_down.desc": "Ваши ноги бьются об землю, как бокал вина – с кровью!",
@@ -836,8 +852,13 @@
       "gui.bornwithscars.trait.deaf": "Глухой",
       "gui.bornwithscars.trait.knockback_resistance_down.desc": "Вы никогда не можете удержаться на ровном месте, если вас кто-то толкает.",
       "gui.bornwithscars.trait.sneak_speed_down": "Негнущаяся спина",
+      "command.bornwithscars.does_not_have_all": "",
+      "command.bornwithscars.does_not_have": "",
+      "command.bornwithscars.trait_not_found": "",
+      "command.bornwithscars.list.empty": "",
       "gui.bornwithscars.chosen": "Выбраны",
       "gui.bornwithscars.trait.jump_height_down": "Несгибаемые колени",
+      "command.bornwithscars.list": "",
       "gui.bornwithscars.trait.magic_damage_resistance_down": "Давно проклятый",
       "gui.bornwithscars.trait.fall_damage_resistance_down": "Хрустальные пятки",
       "gui.bornwithscars.trait.jump_height_down.desc": "Вы физически не можете запрыгнуть даже на один блок.",
@@ -847,6 +868,7 @@
     },
     "en_us": {
       "gui.bornwithscars.trait.swim_speed_down": "Plunger",
+      "command.bornwithscars.add": "",
       "gui.bornwithscars.trait.all_damage_dealt_down.desc": "You wouldn\u0027t hurt a fly since childhood.",
       "gui.bornwithscars.trait.fall_damage_resistance_up.desc": "Your heels are like little paw pads. -33% fall damage taken.",
       "gui.bornwithscars.play": "Play",
@@ -891,6 +913,7 @@
       "gui.bornwithscars.trait.max_health_down.desc": "-4 HP.",
       "gui.bornwithscars.trait.fall_damage_resistance_up": "Cat-pawed",
       "gui.bornwithscars.trait.pickup_radius_down.desc": "You\u0027ll have to lick everything! -0.6 blocks of item pickup range; standard is 1.0.",
+      "command.bornwithscars.already_has": "",
       "gui.bornwithscars.trait.max_health_up": "Nugget",
       "gui.bornwithscars.trait.swim_speed_down.desc": "At least it\u0027s not a toilet brush. -33% swim speed.",
       "gui.bornwithscars.trait.fire_damage_resistance_down.desc": "Go shave. +33% fire damage taken.",
@@ -906,10 +929,12 @@
       "gui.bornwithscars.trait.all_damage_resistance_up": "Hercules",
       "gui.bornwithscars.trait.pickup_radius_up": "Racoon",
       "gui.bornwithscars.positive": "Positive",
+      "command.bornwithscars.remove": "",
       "gui.bornwithscars.trait.all_damage_resistance_up.desc": "You are unshakable.",
       "gui.bornwithscars.trait.all_damage_dealt_down": "Pacifist",
       "gui.bornwithscars.trait.knockback_resistance_down": "Volleyball",
       "gui.bornwithscars.trait.sneak_speed_up": "Goose",
+      "command.bornwithscars.already_has_all": "",
       "gui.bornwithscars.trait.fire_damage_resistance_up": "Monk",
       "gui.bornwithscars.trait.deaf.desc": "All sounds are muted except Music and UI.",
       "gui.bornwithscars.trait.fall_damage_resistance_down.desc": "You fall flat on your face. +33% fall damage taken.",
@@ -924,8 +949,13 @@
       "gui.bornwithscars.trait.deaf": "Deaf",
       "gui.bornwithscars.trait.knockback_resistance_down.desc": "Entities can play volleyball with you. +200% knockback by entities.",
       "gui.bornwithscars.trait.sneak_speed_down": "Heavy-Bottomed",
+      "command.bornwithscars.does_not_have_all": "",
+      "command.bornwithscars.does_not_have": "",
+      "command.bornwithscars.trait_not_found": "",
+      "command.bornwithscars.list.empty": "",
       "gui.bornwithscars.chosen": "Chosen",
       "gui.bornwithscars.trait.jump_height_down": "Kolobok",
+      "command.bornwithscars.list": "",
       "gui.bornwithscars.trait.magic_damage_resistance_down": "Undead",
       "gui.bornwithscars.trait.fall_damage_resistance_down": "Chest",
       "gui.bornwithscars.trait.jump_height_down.desc": "They wanna eat me! -0.5 blocks jump height; default is 1.25.",
@@ -941,7 +971,7 @@
   "workspaceSettings": {
     "modid": "born_with_scars",
     "modName": "Born With Scars",
-    "version": "1.0.1",
+    "version": "1.2.0",
     "description": "Create your own character!",
     "author": "bezkota",
     "websiteURL": "https://mcreator.net",

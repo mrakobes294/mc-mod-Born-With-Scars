@@ -67,6 +67,9 @@ public class PerksGUIScreen extends AbstractContainerScreen<PerksGUIMenu> {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTicks) {
+        if (this.minecraft != null) {
+            this.minecraft.getToasts().clear();
+        }
         this.renderDirtBackground(g);
 
         int pts = (int) pVars().perk_points;
@@ -93,13 +96,13 @@ public class PerksGUIScreen extends AbstractContainerScreen<PerksGUIMenu> {
         super.render(g, mouseX, mouseY, partialTicks);
 
         TraitDef hovered = h1 != null ? h1 : (h2 != null ? h2 : h3);
-		if (hovered != null) {
-		    Component desc = Component.translatable("gui.bornwithscars.trait." + hovered.key() + ".desc");
-		    int maxWidth = Math.max(120, Math.min(220, this.width / 3));
-		    g.renderTooltip(this.font, this.font.split(desc, maxWidth), mouseX, mouseY);
-		}
+        if (hovered != null) {
+            Component desc = Component.translatable("gui.bornwithscars.trait." + hovered.key() + ".desc");
+            int maxWidth = Math.max(120, Math.min(220, this.width / 3));
+            g.renderTooltip(this.font, this.font.split(desc, maxWidth), mouseX, mouseY);
+        }
     }
-
+    
     private TraitDef drawList(GuiGraphics g, List<TraitDef> list, int x, int y, int w, int h, double scroll, int mx, int my, boolean isCenter) {
         g.fill(x, y, x + w, y + h, 0x80000000);
         g.renderOutline(x, y, w, h, 0xFF555555);
@@ -125,8 +128,23 @@ public class PerksGUIScreen extends AbstractContainerScreen<PerksGUIMenu> {
             String costStr = t.isPositive() ? ("-" + cost) : ("+" + cost);
             int textColor = disabledStyle ? 0xA0A0A0 : (hover ? 0xFFFFA0 : 0xFFFFFF);
 
-            g.drawString(this.font, Component.translatable("gui.bornwithscars.trait." + t.key()), x + 8, iy + 6, textColor);
-            g.drawString(this.font, costStr, x + w - 8 - this.font.width(costStr), iy + 6, textColor);
+            int costW = this.font.width(costStr);
+            g.drawString(this.font, costStr, x + w - 8 - costW, iy + 6, textColor);
+
+            Component nameComp = Component.translatable("gui.bornwithscars.trait." + t.key());
+            int maxNameW = w - 18 - costW;
+            int nameW = this.font.width(nameComp);
+
+            if (nameW > maxNameW && maxNameW > 10) {
+                float scale = (float) maxNameW / (float) nameW;
+                g.pose().pushPose();
+                g.pose().translate(x + 8, iy + 6 + (8 * (1 - scale)) / 2f, 0);
+                g.pose().scale(scale, scale, 1.0f);
+                g.drawString(this.font, nameComp, 0, 0, textColor);
+                g.pose().popPose();
+            } else {
+                g.drawString(this.font, nameComp, x + 8, iy + 6, textColor);
+            }
         }
         g.disableScissor();
         return hovered;
